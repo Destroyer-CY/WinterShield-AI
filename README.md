@@ -109,3 +109,17 @@ Winter Hacks 2026
 ---
 
 Celebrate safely. Stay protected.
+
+## Project Screenshots
+
+<p align="center">
+  <img src="screenshots/Screenshot_20261217_160958_Chrome.jpg" width="45%">
+  <img src="screenshots/Screenshot_20261217_161103_Chrome.jpg" width="45%">
+</p>
+
+<p align="center">
+  <img src="screenshots/Screenshot_20261217_161203_Chrome.jpg" width="45%">
+  <img src="screenshots/Screenshot_20261217_161256_Chrome.jpg" width="45%">
+</p>
+
+
