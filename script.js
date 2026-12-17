@@ -49,6 +49,9 @@ async function analyzeThreat() {
         }
 
         const data = await response.json();
+        result.dataset.recommendation = data.recommendation || "";
+        result.dataset.source = data.source || "Rule-based analysis";
+
         score = data.score;
         backendRisk = data.risk;
         reasons = data.warnings;
@@ -85,13 +88,17 @@ async function analyzeThreat() {
         </ul>
 
         <h3>Security Recommendation</h3>
-        <p>Verify the sender independently.
-        Avoid suspicious links and never share
-        passwords or OTPs.</p>
+        <p id="aiRecommendation"></p>
 
         <p class="notice">
-        Preliminary rule-based analysis.
+        <span id="analysisSource"></span>
         A low score does not guarantee safety.
         </p>
     `;
+    result.querySelector("#aiRecommendation").textContent =
+        result.dataset.recommendation;
+
+    result.querySelector("#analysisSource").textContent =
+        result.dataset.source;
+
 }
