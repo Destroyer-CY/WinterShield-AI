@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WinterShield AI</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <div class="logo">🛡️ WinterShield AI</div>
+        <span class="season">❄️ Winter Edition 2026</span>
+    </header>
+
+    <main>
+        <section class="hero">
+            <p class="tagline">YOUR FESTIVE CYBERSECURITY ASSISTANT</p>
+            <h1>Stay Safe.<br>Celebrate Securely.</h1>
+            <p>Detect suspicious links, phishing messages
+            and festive-season scams before you trust them.</p>
+        </section>
+
+        <section class="scanner">
+            <h2>🔍 Threat Scanner</h2>
+
+            <div class="tabs">
+                <button id="messageTab" class="active"
+                onclick="setMode('message')">
+                    💬 Message Scanner
+                </button>
+
+                <button id="urlTab"
+                onclick="setMode('url')">
+                    🔗 URL Scanner
+                </button>
+            </div>
+
+            <label for="userInput">Content to analyze</label>
+
+            <textarea id="userInput"
+                maxlength="5000"
+                placeholder="Paste a suspicious message here..."></textarea>
+
+            <button class="scan-btn" onclick="analyzeThreat()">
+                🛡️ Analyze Threat
+            </button>
+
+            <div id="result" aria-live="polite" hidden></div>
+
+            <p class="notice">
+                Risk estimates are not a guarantee of safety.
+                Never submit passwords or OTPs.
+            </p>
+        </section>
+
+        <section class="features">
+            <div class="feature">
+                <h3>🎁 Festive Scam Detection</h3>
+                <p>Identify suspicious gifts and fake offers.</p>
+            </div>
+
+            <div class="feature">
+                <h3>🔗 URL Analysis</h3>
+                <p>Identify warning signs in suspicious links.</p>
+            </div>
+
+            <div class="feature">
+                <h3>🔒 Security Recommendations</h3>
+                <p>Learn how to protect yourself online.</p>
+            </div>
+        </section>
+
+        <section class="safety">
+            <h2>❄️ Winter Safety Tips</h2>
+            <ul>
+                <li>Never share passwords or OTPs.</li>
+                <li>Verify shopping websites before paying.</li>
+                <li>Avoid suspicious gift links.</li>
+                <li>Be careful with unrealistic discounts.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>WinterShield AI | Winter Hacks 2026</p>
+        <p>Celebrate safely. Stay protected.</p>
+    </footer>
+
+</body>
+</html>
