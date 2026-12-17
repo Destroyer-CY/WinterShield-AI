@@ -32,6 +32,8 @@ async function analyzeThreat() {
     let reasons;
 
     let backendRisk;
+    result.hidden = false;
+    result.textContent = "Analyzing threat... Please wait.";
     try {
         const response = await fetch("/api/analyze", {
             method: "POST",
@@ -45,7 +47,12 @@ async function analyzeThreat() {
         });
 
         if (!response.ok) {
-            throw new Error("Analysis failed");
+            const err = await response.json().catch(() => ({}));
+            result.hidden = false;
+            result.textContent = response.status === 429
+                ? "Too many requests. Please try again later."
+                : err.error || "Analysis failed. Please try again.";
+            return;
         }
 
         const data = await response.json();

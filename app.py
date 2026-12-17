@@ -74,7 +74,15 @@ def analyze():
 
     if mode == "url":
         try:
-            parsed = urlparse(text)
+            content = content.strip()
+            if "://" not in content:
+                content = "https://" + content
+
+            text = content.lower()
+            parsed = urlparse(content)
+
+            if any(c.isspace() for c in content):
+                return jsonify({"error": "Invalid URL"}), 400
 
             if parsed.scheme not in ("http", "https") or not parsed.hostname:
                 return jsonify({"error": "Enter a valid HTTP or HTTPS URL"}), 400
