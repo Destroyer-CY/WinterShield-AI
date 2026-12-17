@@ -2,6 +2,15 @@
 
 ### Stay Safe. Celebrate Securely.
 
+## 🌐 Live Demo
+
+[![Launch WinterShield AI](https://img.shields.io/badge/Launch-WinterShield%20AI-0077B6?style=for-the-badge)](https://wintershield-ai.onrender.com/)
+
+**Live Website:** https://wintershield-ai.onrender.com/
+
+Note: The website may take a moment to load if the server is inactive.
+
+
 WinterShield AI is an AI-powered cybersecurity assistant
 designed to help users identify phishing messages,
 suspicious URLs and festive-season scams.
