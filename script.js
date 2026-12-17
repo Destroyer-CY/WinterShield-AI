@@ -17,7 +17,7 @@ function setMode(type) {
     document.getElementById("result").hidden = true;
 }
 
-function analyzeThreat() {
+async function analyzeThreat() {
     const input = document.getElementById("userInput").value.trim();
     const result = document.getElementById("result");
 
@@ -28,78 +28,46 @@ function analyzeThreat() {
         return;
     }
 
-    let score = 0;
-    let reasons = [];
-    const text = input.toLowerCase();
+    let score;
+    let reasons;
 
-    const rules = [
-        ["free gift", 20, "Suspicious gift offer"],
-        ["winner", 20, "Possible prize scam"],
-        ["urgent", 15, "Creates urgency"],
-        ["click here", 15, "Suspicious click request"],
-        ["password", 25, "Requests sensitive information"],
-        ["otp", 30, "Possible OTP theft"],
-        ["verify account", 25, "Possible phishing attempt"],
-        ["limited time", 15, "Pressure tactic"],
-        ["claim now", 20, "Suspicious reward claim"],
-        ["90% off", 20, "Unrealistic discount"]
-    ];
+    let backendRisk;
+    try {
+        const response = await fetch("/api/analyze", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                content: input,
+                mode: mode
+            })
+        });
 
-    rules.forEach(([word, points, reason]) => {
-        if (text.includes(word)) {
-            score += points;
-            reasons.push(reason);
+        if (!response.ok) {
+            throw new Error("Analysis failed");
         }
-    });
 
-    if (mode === "url") {
-        try {
-            const url = new URL(input);
+        const data = await response.json();
+        score = data.score;
+        backendRisk = data.risk;
+        reasons = data.warnings;
 
-            if (!["http:", "https:"].includes(url.protocol)) {
-                result.textContent = "Enter a valid HTTP or HTTPS URL.";
-                return;
-            }
-
-            if (url.protocol === "http:") {
-                score += 25;
-                reasons.push("Unencrypted HTTP connection");
-            }
-
-            if (url.hostname.includes("xn--")) {
-                score += 25;
-                reasons.push("Possible lookalike domain");
-            }
-
-            if (url.username || url.password) {
-                score += 30;
-                reasons.push("Misleading URL credentials");
-            }
-
-            if (input.length > 100) {
-                score += 15;
-                reasons.push("Unusually long URL");
-            }
-
-        } catch {
-            result.textContent = "Enter a complete URL starting with https:// or http://";
-            return;
-        }
+    } catch (error) {
+        result.hidden = false;
+        result.textContent =
+            "Unable to connect to the backend.";
+        return;
     }
 
-    score = Math.min(score, 100);
-
-    let level;
+    let level = backendRisk;
     let color;
 
-    if (score >= 60) {
-        level = "HIGH RISK";
+    if (level === "HIGH RISK") {
         color = "#f87171";
-    } else if (score >= 30) {
-        level = "MEDIUM RISK";
+    } else if (level === "MEDIUM RISK") {
         color = "#fbbf24";
     } else {
-        level = "LOW DETECTED RISK";
         color = "#4ade80";
     }
 
