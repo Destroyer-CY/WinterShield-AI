@@ -132,3 +132,17 @@ Celebrate safely. Stay protected.
 </p>
 
 
+
+## AWS Strands Agents Integration
+
+WinterShield AI integrates the Strands Agents SDK,
+an open-source AI agent framework developed by AWS,
+with Google Gemini AI.
+
+The integration provides:
+- AI-powered phishing analysis
+- Context-aware security recommendations
+- Rule-based threat scoring
+- Fallback analysis when AI is unavailable
+
+The application is hosted on Render.
